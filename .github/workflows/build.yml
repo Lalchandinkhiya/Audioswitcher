@@ -1,0 +1,17 @@
+name: Build EXE
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.8.10"
+      - run: Expand-Archive BluetoothAudioSwitcherPro.zip -DestinationPath . -Force
+      - run: pip install -r requirements.txt
+      - run: pyinstaller --onefile --windowed --name BluetoothAudioSwitcherPro --icon app.ico --add-data "app.ico;." --collect-all customtkinter main.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BluetoothAudioSwitcherPro
+          path: dist/*.exe
